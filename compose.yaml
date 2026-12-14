@@ -138,6 +138,7 @@ services:
       PGPASSWORD: ${APP_DB_PASSWORD:?Execute scripts/configure.py}
       APP_USERNAME: ${APP_USERNAME:-operador_teste}
       AUTH_MODE: ${AUTH_MODE:-local}
+      CONFIRMAR_AUTH_LOCAL_REMOTO: ${CONFIRMAR_AUTH_LOCAL_REMOTO:-false}
       ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}
       ENABLE_EMAIL_SEND: ${ENABLE_EMAIL_SEND:-false}
       TZ: ${TZ:-America/Sao_Paulo}

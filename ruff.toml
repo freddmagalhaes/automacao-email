@@ -2,3 +2,11 @@ line-length = 110
 
 [format]
 quote-style = "preserve"
+
+[lint]
+# Baseline do CI (2026-12-14): erros clássicos e imports não usados.
+# E501/E402 ficam fora por enquanto: há linhas longas de texto documental
+# e imports após ajuste de sys.path nos testes. Ampliar as regras aos
+# poucos, zerando os avisos de cada uma.
+select = ["E", "F"]
+ignore = ["E501", "E402"]
