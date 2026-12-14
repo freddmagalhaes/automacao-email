@@ -4,11 +4,16 @@ from html import unescape
 from uuid import uuid4
 
 import psycopg
-import streamlit as st
-
 import service
+import streamlit as st
+from auth_guard import local_auth_allowed
 
 st.set_page_config(page_title="Atendimento de e-mails", page_icon=":material/mail:", layout="wide")
+# Fonte do padrão visual (Inter quando instalada; sem busca externa).
+st.markdown(
+    "<style>html, body, [class*='css'] { font-family: Inter, 'Segoe UI', system-ui, sans-serif; }</style>",
+    unsafe_allow_html=True,
+)
 
 
 def plain(html):
@@ -35,6 +40,15 @@ if auth_mode == "oidc":
         st.stop()
     st.session_state.actor = email
 elif auth_mode == "local":
+    # Identidade simulada só na própria máquina: acesso remoto exige
+    # confirmação explícita, para o painel nunca ser publicado sem login.
+    host = st.context.headers.get("Host", "")
+    if not local_auth_allowed(host, os.environ.get("CONFIRMAR_AUTH_LOCAL_REMOTO", "")):
+        st.error(
+            "Acesso bloqueado: AUTH_MODE=local não autentica usuários e só atende nesta máquina. "
+            "Para publicar o painel, configure AUTH_MODE=oidc com ALLOWED_EMAILS."
+        )
+        st.stop()
     st.session_state.actor = os.environ.get("APP_USERNAME", "operador_teste")
     st.caption("Teste local: identidade simulada. Esta configuração não autentica usuários.")
 else:

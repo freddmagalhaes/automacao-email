@@ -1,0 +1,11 @@
+# Tema do painel no padrão visual: azul corporativo, modo claro.
+# O modo escuro do padrão (#60A5FA sobre fundo escuro) fica como pendência:
+# o Streamlit troca o tema inteiro por esta configuração, sem alternância
+# claro/escuro por tokens como nos sistemas web.
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
